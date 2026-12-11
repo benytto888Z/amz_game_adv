@@ -19,6 +19,11 @@
 constexpr int PIN_LED = 18;
 constexpr int PIN_JEU = 26;
 constexpr int PIN_MODE = 27;
+
+constexpr int PIN_JEU_LED = 18;
+constexpr int PIN_MODE_LED = 19;
+
+
 constexpr int PIN_SON = 13;
 
 constexpr uint8_t LUMINOSITE = 20;
@@ -1829,6 +1834,8 @@ void setup() {
   pinMode(PIN_JEU, INPUT_PULLUP);
   pinMode(PIN_MODE, INPUT_PULLUP);
   pinMode(PIN_SON, OUTPUT);
+  pinMode(PIN_JEU_LED, OUTPUT);
+  pinMode(PIN_MODE_LED, OUTPUT);
 
   matrix.begin();
   matrix.setBrightness(LUMINOSITE);
@@ -1865,6 +1872,9 @@ void setup() {
       "Pret : facile, difficile, puis smiley. "
       "Gros bouton : depart / arret / reset."
   );
+
+  digitalWrite(PIN_JEU_LED,HIGH);
+  digitalWrite(PIN_MODE_LED,HIGH);
 }
 
 void loop() {
